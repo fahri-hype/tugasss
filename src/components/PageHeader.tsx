@@ -7,9 +7,9 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, children }: PageHeaderProps) {
   return (
-    <div className="flex items-center justify-between">
-      <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
-      {children && <div>{children}</div>}
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h1>
+      {children && <div className="flex justify-end">{children}</div>}
     </div>
   );
 }
