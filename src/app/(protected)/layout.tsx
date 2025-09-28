@@ -22,7 +22,7 @@ export default function ProtectedLayout({
   return (
     <SidebarProvider>
       <Sidebar>
-        <SidebarHeader className="p-4">
+        <SidebarHeader>
           <div className="flex items-center gap-2">
             <Icons.logo className="h-7 w-7" />
             <span className="text-lg font-semibold">Base Camp</span>
