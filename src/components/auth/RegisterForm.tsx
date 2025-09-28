@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useRouter } from "next/navigation";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { ref, set } from "firebase/database";
 import { auth, db } from "@/lib/firebase";
 import { getFirebaseErrorMessage } from "@/lib/utils";
@@ -54,6 +54,9 @@ export function RegisterForm() {
         values.password
       );
       const user = userCredential.user;
+
+      // Update user's profile
+      await updateProfile(user, { displayName: values.name });
 
       // Save user info to Realtime Database
       await set(ref(db, "users/" + user.uid), {
