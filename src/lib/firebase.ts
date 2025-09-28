@@ -16,6 +16,6 @@ const firebaseConfig = {
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
 const auth = getAuth(app);
-const db = getDatabase(app);
+const db = getDatabase(app, firebaseConfig.databaseURL);
 
 export { app, auth, db };
